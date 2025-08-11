@@ -70,7 +70,7 @@ options:
   state_file:
     description:
       - The path to an existing Terraform state file to use when building plan. If this is not specified, the default C(terraform.tfstate)
-        is used.
+        is used. This path is specified relative to $PWD on the host executing terraform.
       - This option is ignored when plan is specified.
     type: path
   variables_files:
@@ -577,6 +577,7 @@ def main():
 
     if state == 'present':
         command.extend(APPLY_ARGS)
+        command.extend(_state_args(state_file))
     elif state == 'absent':
         command.extend(DESTROY_ARGS)
 
